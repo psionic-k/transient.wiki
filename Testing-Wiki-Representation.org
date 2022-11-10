@@ -1,0 +1,54 @@
+* Welcome to the transient wiki!
+
+
+   #+name: ts-predicates-prelude
+   #+begin_src elisp :hidden yes :tangle yes
+     (defvar ts-busy nil "Are we busy?")
+
+     (defun ts--busy-p () "Are we busy?" busy)
+
+     (transient-define-suffix ts--toggle-busy ()
+       "Toggle busy"
+       (interactive)
+         (setf busy (not busy))
+         (message (propertize (format "busy: %s" busy)
+                              'face 'success)))
+
+     #+end_src
+
+   Open the following toy in buffers with different modes (or change modes
+   manually) to see the different effects of the mode predicates.
+     
+     #+begin_src elisp :tangle yes :var _=ts-predicates-prelude
+
+       (transient-define-prefix ts-predicates ()
+         "Wave at the user"
+            ["Empty Groups Not Displayed"
+             ;; in org mode for example, this group doesn't appear.
+             ("we" "wave elisp" ts--wave :if-mode emacs-lisp-mode)
+             ("wc" "wave in C" ts--wave :if-mode cc-mode)]
+
+            ["Lists of Modes"
+              ("wm" "wave multiply" ts--wave :if-mode (dired-mode gnus-mode))]
+
+            [["Function Predicates"
+              ;; note, after toggling, the transient needs to be re-displayed for the
+              ;; predicate to take effect
+              ("b" "toggle busy" ts--toggle-busy)
+              ("bw" "wave busily" ts--wave :if ts--busy-p)]
+
+             ["Programming Actions"
+              :if-derived prog-mode
+              ("pw" "wave programishly" ts--wave)
+              ("pe" "wave in elisp" ts--wave :if emacs-lisp-mode)]
+             ["Special Mode Actions"
+              :if-derived special-mode
+              ("sw" "wave specially" ts--wave)
+              ("sd" "wave dired" ts--wave :if-mode dired-mode)]
+             ["Text Mode Actions"
+              :if-derived text-mode           
+              ("tw" "wave textually" ts--wave)
+              ("to" "wave org-modeishly" ts--wave :if-mode org-mode)]])
+
+          ;; (ts-predicates)
+   #+end_src
