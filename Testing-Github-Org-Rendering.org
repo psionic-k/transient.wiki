@@ -1,3 +1,11 @@
+* Headline
+  :PROPERTIES:
+  :VISIBILITY: folded
+  :END:
+
+Thanks, github
+
+
 * Test
 :PROPERTIES:
 :header-args: :noweb-sep "\n\n"
@@ -17,10 +25,7 @@ data Mood = Blah | Woot deriving (Show, Eq)
 
 changeMood Blah = Woot
 
-* Headline
-  :PROPERTIES:
-  :VISIBILITY: folded
-  :END:
+
 changeMood _ = Blah
 #+end_src
 
