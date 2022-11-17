@@ -1,54 +1,25 @@
-* Welcome to the transient wiki!
+* Test
+:PROPERTIES:
+:header-args: :noweb-sep "\n\n"
+:END:
 
+#+begin_src haskell :eval never :tangle nowebtest.hs :noweb yes
+module FP41 where
+import Data.List
+<<ghcInt-imp>>
+<<mood>>
+#+end_src
 
-   #+name: ts-predicates-prelude
-   #+begin_src elisp :hidden yes :tangle yes
-     (defvar ts-busy nil "Are we busy?")
+#+name: mood
+#+begin_src haskell :eval never
 
-     (defun ts--busy-p () "Are we busy?" busy)
+data Mood = Blah | Woot deriving (Show, Eq)
 
-     (transient-define-suffix ts--toggle-busy ()
-       "Toggle busy"
-       (interactive)
-         (setf busy (not busy))
-         (message (propertize (format "busy: %s" busy)
-                              'face 'success)))
+changeMood Blah = Woot
+changeMood _ = Blah
+#+end_src
 
-     #+end_src
-
-   Open the following toy in buffers with different modes (or change modes
-   manually) to see the different effects of the mode predicates.
-     
-     #+begin_src elisp :tangle yes :var _=ts-predicates-prelude
-
-       (transient-define-prefix ts-predicates ()
-         "Wave at the user"
-            ["Empty Groups Not Displayed"
-             ;; in org mode for example, this group doesn't appear.
-             ("we" "wave elisp" ts--wave :if-mode emacs-lisp-mode)
-             ("wc" "wave in C" ts--wave :if-mode cc-mode)]
-
-            ["Lists of Modes"
-              ("wm" "wave multiply" ts--wave :if-mode (dired-mode gnus-mode))]
-
-            [["Function Predicates"
-              ;; note, after toggling, the transient needs to be re-displayed for the
-              ;; predicate to take effect
-              ("b" "toggle busy" ts--toggle-busy)
-              ("bw" "wave busily" ts--wave :if ts--busy-p)]
-
-             ["Programming Actions"
-              :if-derived prog-mode
-              ("pw" "wave programishly" ts--wave)
-              ("pe" "wave in elisp" ts--wave :if emacs-lisp-mode)]
-             ["Special Mode Actions"
-              :if-derived special-mode
-              ("sw" "wave specially" ts--wave)
-              ("sd" "wave dired" ts--wave :if-mode dired-mode)]
-             ["Text Mode Actions"
-              :if-derived text-mode           
-              ("tw" "wave textually" ts--wave)
-              ("to" "wave org-modeishly" ts--wave :if-mode org-mode)]])
-
-          ;; (ts-predicates)
-   #+end_src
+#+name: ghcInt-imp
+#+begin_src haskell :eval never
+import GHC.Int
+#+end_src
