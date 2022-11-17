@@ -1,6 +1,6 @@
 * Headline
   :PROPERTIES:
-  :VISIBILITY: folded
+  :VISIBILITY: none
   :END:
 
 Thanks, github
