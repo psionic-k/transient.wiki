@@ -16,6 +16,11 @@ import Data.List
 data Mood = Blah | Woot deriving (Show, Eq)
 
 changeMood Blah = Woot
+
+* Headline
+  :PROPERTIES:
+  :VISIBILITY: folded
+  :END:
 changeMood _ = Blah
 #+end_src
 
